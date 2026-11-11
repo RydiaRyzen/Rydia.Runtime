@@ -347,7 +347,29 @@ namespace Rydia.GameStudio
             }
 
             File.Move(fullSourcePath, destination);
-
+            if(File.Exists(destination))
+            {
+                if(destination.EndsWith(".PixelData.res", StringComparison.OrdinalIgnoreCase))
+                {
+                    var serializer = new XmlResourceSerializer<PixelData>();
+                    PixelData? pixelData = serializer.Deserialize(destination);
+                    if (pixelData != null)
+                    {
+                        pixelData.Path = destination;
+                        serializer.Serialize(pixelData, destination);
+                    }
+                }
+                else if (destination.EndsWith(".AudioData.res", StringComparison.OrdinalIgnoreCase))
+                {
+                    var serializer = new XmlResourceSerializer<AudioData>();
+                    AudioData? audioData = serializer.Deserialize(destination);
+                    if (audioData != null)
+                    {
+                        audioData.Path = destination;
+                        serializer.Serialize(audioData, destination);
+                    }
+                }
+            }
         }
 
         /// <summary>
@@ -363,7 +385,7 @@ namespace Rydia.GameStudio
             string ext = Path.GetExtension(sourcePath).ToLowerInvariant();
 
             string targetFileName =
-                Path.GetFileNameWithoutExtension(sourcePath) + ".ryd";
+                Path.GetFileNameWithoutExtension(sourcePath);
 
             string assetFilePath = Path.Combine(
                 targetDirectory,
@@ -379,6 +401,7 @@ namespace Rydia.GameStudio
                     File.ReadAllBytes(sourcePath),
                     out PixelData pixdata))
                 {
+                    assetFilePath = assetFilePath + ".PixelData.res";
                     pixdata.Path = assetFilePath;
                     pixelDataSerializer.Serialize(pixdata, assetFilePath);
                 }
@@ -391,6 +414,7 @@ namespace Rydia.GameStudio
                     File.ReadAllBytes(sourcePath),
                     out PixelData pixdata))
                 {
+                    assetFilePath = assetFilePath + ".PixelData.res";
                     pixdata.Path = assetFilePath;
                     pixelDataSerializer.Serialize(pixdata, assetFilePath);
                 }
@@ -403,6 +427,7 @@ namespace Rydia.GameStudio
                     File.ReadAllBytes(sourcePath),
                     out PixelData pixdata))
                 {
+                    assetFilePath = assetFilePath + ".PixelData.res";
                     pixdata.Path = assetFilePath;
                     pixelDataSerializer.Serialize(pixdata, assetFilePath);
                 }
@@ -415,6 +440,7 @@ namespace Rydia.GameStudio
                     File.ReadAllBytes(sourcePath),
                     out PixelData pixdata))
                 {
+                    assetFilePath = assetFilePath + ".PixelData.res";
                     pixdata.Path = assetFilePath;
                     pixelDataSerializer.Serialize(pixdata, assetFilePath);
                 }
@@ -427,6 +453,7 @@ namespace Rydia.GameStudio
                     File.ReadAllBytes(sourcePath),
                     out AudioData audioData))
                 {
+                    assetFilePath = assetFilePath + ".AudioData.res";
                     audioData.Path = assetFilePath;
                     audioDataSerializer.Serialize(audioData, assetFilePath);
                 }
@@ -439,6 +466,7 @@ namespace Rydia.GameStudio
                     File.ReadAllBytes(sourcePath),
                     out AudioData audioData))
                 {
+                    assetFilePath = assetFilePath + ".AudioData.res";
                     audioData.Path = assetFilePath;
                     audioDataSerializer.Serialize(audioData, assetFilePath);
                 }
@@ -451,6 +479,7 @@ namespace Rydia.GameStudio
                     File.ReadAllBytes(sourcePath),
                     out AudioData audioData))
                 {
+                    assetFilePath = assetFilePath + ".AudioData.res";
                     audioData.Path = assetFilePath;
                     audioDataSerializer.Serialize(audioData, assetFilePath);
                 }

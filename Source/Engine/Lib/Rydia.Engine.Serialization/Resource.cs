@@ -80,7 +80,7 @@ namespace Rydia.Engine
         public string Path
         {
             get { return this.path; }
-            internal set { this.path = value; }
+            set { this.path = value; }
         }
 
         /// <summary>

@@ -409,6 +409,7 @@ namespace Rydia.Engine.Serialization
                     $"キー '{name}' が XML データに存在しません。");
             }
         }
+
         private XmlDataWriter xmlDataWriter;
         private XmlDataReader xmlDataReader;
 
