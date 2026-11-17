@@ -295,6 +295,7 @@ namespace Rydia.Engine.Serialization.Tests
                 -2000, 3000, -3000, 4000
                 }
             };
+            audioData.Path = this._TestFilePath;
 
             var serializer = new XmlResourceSerializer<AudioData>();
 
@@ -310,6 +311,7 @@ namespace Rydia.Engine.Serialization.Tests
             Assert.That(xml, Does.Contain("Channels"));
             Assert.That(xml, Does.Contain("SampleRate"));
             Assert.That(xml, Does.Contain("PCMData"));
+            Assert.That(xml, Does.Contain("Path"));
         }
 
         [Test(Description = "XMLからAudioDataをデシリアライズできることを確認します。")]

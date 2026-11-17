@@ -22,7 +22,6 @@ namespace Rydia.Engine
         /// <summary>
         /// リソースファイルのパスを保持します。
         /// </summary>
-        [DontSerialize]
         protected string path = null;
 
         /// <summary>
