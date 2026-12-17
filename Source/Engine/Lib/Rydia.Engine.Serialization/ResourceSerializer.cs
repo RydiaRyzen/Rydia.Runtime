@@ -170,8 +170,6 @@ namespace Rydia.Engine.Serialization
                 }
             }
 
-            
-
             return (TResource)obj;
         }
 
@@ -181,11 +179,19 @@ namespace Rydia.Engine.Serialization
         private static PropertyInfo[] GetSerializableProperties(Type type)
         {
             return type.GetProperties(BindingFlags.Instance | BindingFlags.Public)
-                .Where(p =>
-                    p.GetIndexParameters().Length == 0 &&
-                    p.GetMethod is { IsPublic: true, IsStatic: false } &&
-                    p.SetMethod is { IsPublic: true, IsStatic: false })
-                .ToArray();
+                .Where(property =>
+                {
+                    if (property.GetMethod == null || !property.GetMethod.IsPublic)
+                        return false;
+
+                    if (property.GetIndexParameters().Length > 0)
+                        return false;
+
+                    if (property.IsDefined(typeof(DontSerializeAttribute), true))
+                        return false;
+
+                    return true;
+                }).ToArray();
         }
 
         /// <summary>
